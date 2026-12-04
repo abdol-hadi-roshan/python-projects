@@ -1,8 +1,8 @@
 def login_system():
-    secret_pin = "1234"
+    secret_pin = "0000"
     attempts = 3
     while attempts > 0:
-        pin = input("رمز عبور را وارد کنید (راهنما: 1234): ")
+        pin = input("رمز عبور را وارد کنید (راهنما: 0000): ")
         if pin == secret_pin:
             print("ورود موفقیت آمیز بود!\n")
             return True
