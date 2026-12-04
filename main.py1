@@ -1,0 +1,127 @@
+def login_system():
+    secret_pin = "1234"
+    attempts = 3
+    while attempts > 0:
+        pin = input("رمز عبور را وارد کنید (راهنما: 1234): ")
+        if pin == secret_pin:
+            print("ورود موفقیت آمیز بود!\n")
+            return True
+        else:
+            attempts -= 1
+            print("رمز اشتباه است! تعداد شانس باقی مانده:", attempts)
+    return False
+
+def age_calculator(history):
+    try:
+        birth_year = int(input("سال تولد خود را وارد کنید (مثلا 2004): "))
+        if birth_year < 1900 or birth_year > 2026:
+            print("خطا: سال تولد باید بین 1900 تا 2026 باشد.")
+        else:
+            age = 2026 - birth_year
+            status = "بزرگسال" if age >= 18 else "نوجوان"
+            result = f"محاسبه سن: {age} سال ({status})"
+            print(result)
+            history.append(result)
+    except ValueError:
+        print("خطا: لطفا فقط عدد وارد کنید!")
+
+def grade_analyzer(history):
+    try:
+        count = int(input("تعداد مضامین (درس ها) را وارد کنید: "))
+        total = 0
+        for i in range(1, count + 1):
+            score = float(input(f"نمره مضمون {i} را وارد کنید (0-100): "))
+            if score < 0 or score > 100:
+                print("نمره نامعتبر است! صفر در نظر گرفته شد.")
+                score = 0
+            total += score
+        
+        average = total / count
+        if average >= 90:
+            grade = "عالی (A)"
+        elif average >= 75:
+            grade = "بسیار خوب (B)"
+        elif average >= 50:
+            grade = "کامیاب (C)"
+        else:
+            grade = "ناکام (F)"
+            
+        result = f"معدل نمرات: {average:.2f} | درجه نهایی: {grade}"
+        print(result)
+        history.append(result)
+    except (ValueError, ZeroDivisionError):
+        print("خطا: ورودی نامعتبر است!")
+
+def smart_calculator(history):
+    try:
+        n1 = float(input("عدد اول را وارد کنید: "))
+        op = input("عملگر را انتخاب کنید (+, -, *, /, ** برای توان): ")
+        n2 = float(input("عدد دوم را وارد کنید: "))
+        
+        if op == "+":
+            ans = n1 + n2
+        elif op == "-":
+            ans = n1 - n2
+        elif op == "*":
+            ans = n1 * n2
+        elif op == "/":
+            if n2 == 0:
+                print("خطا: تقسیم بر صفر ممکن نیست!")
+                return
+            ans = n1 / n2
+        elif op == "**":
+            ans = n1 ** n2
+        else:
+            print("عملگر ناشناخته است!")
+            return
+            
+        result = f"محاسبه: {n1} {op} {n2} = {ans}"
+        print(result)
+        history.append(result)
+    except ValueError:
+        print("خطا: لطفا فقط عدد وارد کنید!")
+
+print("=========================================")
+print("      دستیار هوشمند حرفه ای نسخه ۲")
+print("=========================================")
+
+if login_system():
+    user_name = input("اسم خود را وارد کنید: ")
+    activity_history = []
+    
+    while True:
+        print(f"\n--- پنل کنترول {user_name} ---")
+        print("1. محاسبه دقیق سن")
+        print("2. تحلیل نمرات و معدل")
+        print("3. ماشین حساب پیشرفته (+, -, *, /, **)")
+        print("4. مشاهده تاریخچه فعالیت ها")
+        print("5. خروج و نمایش گزارش نهایی")
+        
+        choice = input("یک گزینه را انتخاب کنید (1-5): ")
+        
+        if choice == "1":
+            age_calculator(activity_history)
+        elif choice == "2":
+            grade_analyzer(activity_history)
+        elif choice == "3":
+            smart_calculator(activity_history)
+        elif choice == "4":
+            print("\n--- تاریخچه فعالیت های شما ---")
+            if len(activity_history) == 0:
+                print("هنوز هیچ فعالیتی ثبت نشده است.")
+            else:
+                for item in activity_history:
+                    print("-", item)
+        elif choice == "5":
+            print("\n=========================================")
+            print(f"گزارش عملکرد برای {user_name}:")
+            print(f"تعداد کل کارهای انجام شده: {len(activity_history)}")
+            for item in activity_history:
+                print(" *", item)
+            print("خدا حافظ!")
+            print("=========================================")
+            break
+        else:
+            print("انتخاب اشتباه! لطفا عدد 1 تا 5 را وارد کنید.")
+else:
+    print("سیستم قفل شد! تعداد تلاش های ناموفق بیش از حد مجاز بود.")
